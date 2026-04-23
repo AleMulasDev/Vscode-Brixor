@@ -7,13 +7,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AleMulasDev/Brixor.git"
+    "url": "https://github.com/AleMulasDev/Vscode-Brixor.git"
   },
-  "homepage": "https://github.com/AleMulasDev/Brixor",
+  "homepage": "https://github.com/AleMulasDev/Vscode-Brixor",
   "bugs": {
-    "url": "https://github.com/AleMulasDev/Brixor/issues"
+    "url": "https://github.com/AleMulasDev/Vscode-Brixor/issues"
   },
-  "version": "1.1.0",
+  "version": "1.1.2",
   "engines": {
     "vscode": "^1.85.0"
   },

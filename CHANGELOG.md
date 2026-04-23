@@ -5,6 +5,22 @@ All notable changes to the **Brixor** extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.2] - 2026-04-23
+
+### Fixed
+
+- Ball no longer drills through adjacent brick columns when passing through the thin seam between two neighbouring bricks; brick bounce now detects the entry axis from the ball's previous position and snaps the ball out of the brick after impact (fixes both the main ball and extra balls)
+- Orange- and red-row speed boosts now persist across re-launches; previously, a Sticky Paddle catch reset the ball to base speed on re-launch, losing the boost within the same level
+- Multi-Ball triggered while the main ball is held by the Sticky Paddle now spawns extras at base speed instead of freezing them at zero velocity
+- Collecting a Sticky power-up while the ball is already stuck no longer leaves the ball permanently frozen with its launch input disabled
+- Sticky state is properly cleared on life loss, preventing ghost-ball artifacts after a ball reset
+
+### Changed
+
+- Rebalanced power-up rarity and duration for steadier pacing: lower overall spawn chance (0.15 → 0.12), rarer Extra Life / Expand / Multi-Ball, and a shorter, much rarer Pierce effect (10 s → 3 s, 0.05 → 0.01)
+- Repository, homepage, and issue URLs updated to the renamed `Vscode-Brixor` project
+- Marketplace links updated to the `AlessandroMulas` publisher id
+
 ## [1.1.0] - 2026-04-22
 
 ### Added
@@ -43,5 +59,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Retro idle screen with colored "BRIXOR" title
 - Secure webview with Content Security Policy (CSP) and nonce-based script loading
 
-[1.0.0]: https://github.com/AleMulasDev/Brixor/releases/tag/v1.0.0
-[1.1.0]: https://github.com/AleMulasDev/Brixor/releases/tag/v1.1.0
+[1.0.0]: https://github.com/AleMulasDev/Vscode-Brixor/releases/tag/v1.0.0
+[1.1.0]: https://github.com/AleMulasDev/Vscode-Brixor/releases/tag/v1.1.0
+[1.1.2]: https://github.com/AleMulasDev/Vscode-Brixor/releases/tag/v1.1.2

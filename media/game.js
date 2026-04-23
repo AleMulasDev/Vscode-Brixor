@@ -67,15 +67,15 @@
 
     // Power-up types
     const POWERUP_TYPES = {
-        EXTRA_LIFE: { id: 'extraLife', color: '#FF69B4', icon: '♥', rarity: 0.08 },
-        EXPAND: { id: 'expand', color: '#00FFFF', icon: '⬌', duration: 12000, rarity: 0.15 },
-        MULTI_BALL: { id: 'multiBall', color: '#FFFF00', icon: '◉', rarity: 0.10 },
+        EXTRA_LIFE: { id: 'extraLife', color: '#FF69B4', icon: '♥', rarity: 0.03 },
+        EXPAND: { id: 'expand', color: '#00FFFF', icon: '⬌', duration: 12000, rarity: 0.07 },
+        MULTI_BALL: { id: 'multiBall', color: '#FFFF00', icon: '◉', rarity: 0.08 },
         STICKY: { id: 'sticky', color: '#FF8C00', icon: '⬛', rarity: 0.12 },
-        PIERCE: { id: 'pierce', color: '#FF0000', icon: '⚡', duration: 10000, rarity: 0.05 },
+        PIERCE: { id: 'pierce', color: '#FF0000', icon: '⚡', duration: 3000, rarity: 0.01 },
     };
 
     // Power-up spawn chance per destroyed brick (overall)
-    const POWERUP_SPAWN_CHANCE = 0.15;
+    const POWERUP_SPAWN_CHANCE = 0.12;
 
     // =========================================================================
     // i18n
@@ -494,23 +494,29 @@
                 activePowerups.push({ type: 'expand', endTime: Date.now() + powerup.type.duration });
                 break;
 
-            case 'multiBall':
-                // Spawn 2 additional balls
+            case 'multiBall': {
+                // Fall back to base speed when the main ball is stopped (e.g. held by sticky),
+                // otherwise extras would spawn with zero velocity and stay frozen forever.
+                const mainSpeed = Math.sqrt(ball.dx * ball.dx + ball.dy * ball.dy);
+                const spawnSpeed = mainSpeed > 0 ? mainSpeed : getBaseSpeed() * currentSpeedMultiplier;
                 for (let i = 0; i < 2; i++) {
                     const angle = (Math.random() * 0.6 + 0.2) * Math.PI;
-                    const speed = Math.sqrt(ball.dx * ball.dx + ball.dy * ball.dy);
                     extraBalls.push({
                         x: ball.x,
                         y: ball.y,
-                        dx: speed * Math.cos(angle) * (Math.random() < 0.5 ? 1 : -1),
-                        dy: -Math.abs(speed * Math.sin(angle)),
+                        dx: spawnSpeed * Math.cos(angle) * (Math.random() < 0.5 ? 1 : -1),
+                        dy: -Math.abs(spawnSpeed * Math.sin(angle)),
                         r: ball.r,
                     });
                 }
                 break;
+            }
 
             case 'sticky':
-                stickyBall = false;  // Reset sticky state
+                // Don't clear stickyBall here: if the main ball is currently held on
+                // the paddle, clearing the flag without restoring velocity would leave
+                // it frozen (ballLaunched=true, stickyBall=false, dx=dy=0) and the
+                // Space/click launch condition would no longer fire.
                 activePowerups = activePowerups.filter(p => p.type !== 'sticky');
                 activePowerups.push({ type: 'sticky', endTime: null });  // Single use
                 break;
@@ -639,18 +645,7 @@
                         
                         if (!pierce) {
                             brickHit = true;
-                            const ballCenterX = b.x;
-                            const ballCenterY = b.y;
-                            const brickCenterX = brick.x + brick.w / 2;
-                            const brickCenterY = brick.y + brick.h / 2;
-                            const overlapX = (brick.w / 2 + b.r) - Math.abs(ballCenterX - brickCenterX);
-                            const overlapY = (brick.h / 2 + b.r) - Math.abs(ballCenterY - brickCenterY);
-
-                            if (overlapX < overlapY) {
-                                b.dx = -b.dx;
-                            } else {
-                                b.dy = -b.dy;
-                            }
+                            resolveBrickBounce(b, brick, dtFactor);
                         }
 
                         drawBackground();
@@ -829,19 +824,7 @@
 
                     // Bounce direction (skip if pierce active)
                     if (!pierce) {
-                        const ballCenterX = ball.x;
-                        const ballCenterY = ball.y;
-                        const brickCenterX = brick.x + brick.w / 2;
-                        const brickCenterY = brick.y + brick.h / 2;
-
-                        const overlapX = (brick.w / 2 + ball.r) - Math.abs(ballCenterX - brickCenterX);
-                        const overlapY = (brick.h / 2 + ball.r) - Math.abs(ballCenterY - brickCenterY);
-
-                        if (overlapX < overlapY) {
-                            ball.dx = -ball.dx;
-                        } else {
-                            ball.dy = -ball.dy;
-                        }
+                        resolveBrickBounce(ball, brick, dtFactor);
                     }
 
                     // Redraw bricks on background
@@ -869,9 +852,51 @@
         return (distX * distX + distY * distY) < (ball.r * ball.r);
     }
 
+    // Decide bounce axis by asking which side the ball came from (prev position),
+    // not just which overlap is smaller. Otherwise a ball travelling through the
+    // seam between two neighbouring bricks sees a tiny horizontal overlap with
+    // each one and flips dx (≈0 when going straight), then drills through the
+    // whole column. Also snaps the ball out of the brick so the next frame does
+    // not re-trigger on the neighbour.
+    function resolveBrickBounce(obj, brick, dtFactor) {
+        const prevX = obj.x - obj.dx * dtFactor;
+        const prevY = obj.y - obj.dy * dtFactor;
+        const wasLeft = prevX + obj.r <= brick.x;
+        const wasRight = prevX - obj.r >= brick.x + brick.w;
+        const wasAbove = prevY + obj.r <= brick.y;
+        const wasBelow = prevY - obj.r >= brick.y + brick.h;
+        const hEntered = wasLeft || wasRight;
+        const vEntered = wasAbove || wasBelow;
+
+        if (vEntered && !hEntered) {
+            obj.dy = -obj.dy;
+            obj.y = wasAbove ? brick.y - obj.r : brick.y + brick.h + obj.r;
+        } else if (hEntered && !vEntered) {
+            obj.dx = -obj.dx;
+            obj.x = wasLeft ? brick.x - obj.r : brick.x + brick.w + obj.r;
+        } else {
+            // Corner hit or the ball was already inside on both axes: fall back
+            // to the overlap heuristic.
+            const brickCenterX = brick.x + brick.w / 2;
+            const brickCenterY = brick.y + brick.h / 2;
+            const overlapX = (brick.w / 2 + obj.r) - Math.abs(obj.x - brickCenterX);
+            const overlapY = (brick.h / 2 + obj.r) - Math.abs(obj.y - brickCenterY);
+            if (overlapX < overlapY) {
+                obj.dx = -obj.dx;
+                obj.x = obj.x < brickCenterX ? brick.x - obj.r : brick.x + brick.w + obj.r;
+            } else {
+                obj.dy = -obj.dy;
+                obj.y = obj.y < brickCenterY ? brick.y - obj.r : brick.y + brick.h + obj.r;
+            }
+        }
+    }
+
     function boostBallSpeed(multiplier) {
         ball.dx *= multiplier;
         ball.dy *= multiplier;
+        // Persist the boost so that a sticky catch or any other re-launch from
+        // base speed keeps the boosted magnitude instead of snapping back.
+        currentSpeedMultiplier *= multiplier;
     }
 
     // =========================================================================

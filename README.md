@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=AleMulasDev.brixor">
+  <a href="https://marketplace.visualstudio.com/items?itemName=AlessandroMulas.brixor">
     <img src="https://img.shields.io/visual-studio-marketplace/v/AleMulasDev.brixor?label=VS%20Code%20Marketplace&color=FF8C00" alt="Marketplace Version">
   </a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=AleMulasDev.brixor">
+  <a href="https://marketplace.visualstudio.com/items?itemName=AlessandroMulas.brixor">
     <img src="https://img.shields.io/visual-studio-marketplace/i/AleMulasDev.brixor?color=FFD700" alt="Installs">
   </a>
-  <a href="https://github.com/AleMulasDev/Brixor/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/AleMulasDev/Brixor?color=00CC00" alt="License">
+  <a href="https://github.com/AleMulasDev/Vscode-Brixor/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/AleMulasDev/Vscode-Brixor?color=00CC00" alt="License">
   </a>
 </p>
 
@@ -41,7 +41,7 @@
 
 ## Getting Started
 
-1. Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=AleMulasDev.brixor)
+1. Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=AlessandroMulas.brixor)
 2. Open the **Explorer** panel in the sidebar
 3. Find the **Brixor** view at the bottom of the panel
 4. Hit **Start Game** and enjoy!
@@ -82,7 +82,7 @@ Access settings through the ⚙️ button in the game panel:
 
 ## Feedback & Issues
 
-Found a bug? Have a feature request? [Open an issue on GitHub](https://github.com/AleMulasDev/Brixor/issues).
+Found a bug? Have a feature request? [Open an issue on GitHub](https://github.com/AleMulasDev/Vscode-Brixor/issues).
 
 ## License
 
