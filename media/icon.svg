@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Brixor icon - classic brick breaker arcade palette -->
+
+  <!-- Background - dark black -->
+  <rect width="128" height="128" rx="12" fill="#000000"/>
+
+  <!-- Inner border - dark grey like #backgroundCanvas border -->
+  <rect x="3" y="3" width="122" height="122" rx="8" fill="none" stroke="#333333" stroke-width="2"/>
+
+  <!-- Brick wall: 8 rows x 8 cols, classic red/orange/yellow/green palette -->
+  <!-- Row 1 - Red #FF0000 -->
+  <g fill="#FF0000">
+    <rect x="9" y="18" width="12" height="6"/>
+    <rect x="23" y="18" width="12" height="6"/>
+    <rect x="37" y="18" width="12" height="6"/>
+    <rect x="51" y="18" width="12" height="6"/>
+    <rect x="65" y="18" width="12" height="6"/>
+    <rect x="79" y="18" width="12" height="6"/>
+    <rect x="93" y="18" width="12" height="6"/>
+    <rect x="107" y="18" width="12" height="6"/>
+  </g>
+  <!-- Row 2 - Red -->
+  <g fill="#FF0000">
+    <rect x="9" y="25" width="12" height="6"/>
+    <rect x="23" y="25" width="12" height="6"/>
+    <rect x="37" y="25" width="12" height="6"/>
+    <rect x="51" y="25" width="12" height="6"/>
+    <rect x="65" y="25" width="12" height="6"/>
+    <rect x="79" y="25" width="12" height="6"/>
+    <rect x="93" y="25" width="12" height="6"/>
+    <rect x="107" y="25" width="12" height="6"/>
+  </g>
+  <!-- Row 3 - Orange #FF8C00 -->
+  <g fill="#FF8C00">
+    <rect x="9" y="32" width="12" height="6"/>
+    <rect x="23" y="32" width="12" height="6"/>
+    <rect x="37" y="32" width="12" height="6"/>
+    <rect x="51" y="32" width="12" height="6"/>
+    <rect x="65" y="32" width="12" height="6"/>
+    <rect x="79" y="32" width="12" height="6"/>
+    <rect x="93" y="32" width="12" height="6"/>
+    <rect x="107" y="32" width="12" height="6"/>
+  </g>
+  <!-- Row 4 - Orange -->
+  <g fill="#FF8C00">
+    <rect x="9" y="39" width="12" height="6"/>
+    <rect x="23" y="39" width="12" height="6"/>
+    <rect x="37" y="39" width="12" height="6"/>
+    <rect x="51" y="39" width="12" height="6"/>
+    <rect x="65" y="39" width="12" height="6"/>
+    <rect x="79" y="39" width="12" height="6"/>
+    <rect x="93" y="39" width="12" height="6"/>
+    <rect x="107" y="39" width="12" height="6"/>
+  </g>
+  <!-- Row 5 - Yellow #FFD700 -->
+  <g fill="#FFD700">
+    <rect x="9" y="46" width="12" height="6"/>
+    <rect x="23" y="46" width="12" height="6"/>
+    <rect x="37" y="46" width="12" height="6"/>
+    <rect x="51" y="46" width="12" height="6"/>
+    <rect x="65" y="46" width="12" height="6"/>
+    <rect x="79" y="46" width="12" height="6"/>
+    <rect x="93" y="46" width="12" height="6"/>
+    <rect x="107" y="46" width="12" height="6"/>
+  </g>
+  <!-- Row 6 - Yellow -->
+  <g fill="#FFD700">
+    <rect x="9" y="53" width="12" height="6"/>
+    <rect x="23" y="53" width="12" height="6"/>
+    <rect x="37" y="53" width="12" height="6"/>
+    <rect x="51" y="53" width="12" height="6"/>
+    <rect x="65" y="53" width="12" height="6"/>
+    <rect x="79" y="53" width="12" height="6"/>
+    <rect x="93" y="53" width="12" height="6"/>
+    <rect x="107" y="53" width="12" height="6"/>
+  </g>
+  <!-- Row 7 - Green #00CC00 -->
+  <g fill="#00CC00">
+    <rect x="9" y="60" width="12" height="6"/>
+    <rect x="23" y="60" width="12" height="6"/>
+    <rect x="37" y="60" width="12" height="6"/>
+    <rect x="51" y="60" width="12" height="6"/>
+    <rect x="65" y="60" width="12" height="6"/>
+    <rect x="79" y="60" width="12" height="6"/>
+    <rect x="93" y="60" width="12" height="6"/>
+    <rect x="107" y="60" width="12" height="6"/>
+  </g>
+  <!-- Row 8 - Green (one brick knocked out along the ball's path) -->
+  <g fill="#00CC00">
+    <rect x="9" y="67" width="12" height="6"/>
+    <rect x="23" y="67" width="12" height="6"/>
+    <rect x="37" y="67" width="12" height="6"/>
+    <rect x="51" y="67" width="12" height="6"/>
+    <rect x="65" y="67" width="12" height="6"/>
+    <!-- x="79" gap: brick broken by the ball -->
+    <rect x="93" y="67" width="12" height="6"/>
+    <rect x="107" y="67" width="12" height="6"/>
+  </g>
+
+  <!-- Subtle top highlight on each brick row -->
+  <g fill="#FFFFFF" opacity="0.2">
+    <rect x="9" y="18" width="110" height="1"/>
+    <rect x="9" y="25" width="110" height="1"/>
+    <rect x="9" y="32" width="110" height="1"/>
+    <rect x="9" y="39" width="110" height="1"/>
+    <rect x="9" y="46" width="110" height="1"/>
+    <rect x="9" y="53" width="110" height="1"/>
+    <rect x="9" y="60" width="110" height="1"/>
+    <rect x="9" y="67" width="68" height="1"/>
+    <rect x="93" y="67" width="26" height="1"/>
+  </g>
+
+  <!-- Ball - white, positioned above the broken brick -->
+  <rect x="83" y="86" width="4" height="4" fill="#FFFFFF"/>
+
+  <!-- Paddle - classic blue #4444FF -->
+  <rect x="52" y="106" width="24" height="4" fill="#4444FF"/>
+  <!-- Paddle top highlight -->
+  <rect x="52" y="106" width="24" height="1" fill="#FFFFFF" opacity="0.3"/>
+</svg>

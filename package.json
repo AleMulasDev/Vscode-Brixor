@@ -1,0 +1,68 @@
+{
+  "name": "brixor",
+  "displayName": "Brixor",
+  "description": "Classic Brixor arcade game with power-ups for Visual Studio Code.",
+  "publisher": "AleMulasDev",
+  "author": "AleMulasDev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AleMulasDev/Brixor.git"
+  },
+  "homepage": "https://github.com/AleMulasDev/Brixor",
+  "bugs": {
+    "url": "https://github.com/AleMulasDev/Brixor/issues"
+  },
+  "version": "1.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "brixor",
+    "game",
+    "retro",
+    "arcade",
+    "brick breaker"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1a1a2e",
+    "theme": "dark"
+  },
+  "markdown": "github",
+  "qna": "marketplace",
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "brixorGame.gameView",
+          "name": "Brixor",
+          "initialSize": 450
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "npm run check-types && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && node esbuild.js --production",
+    "build-vsix": "npm run package && vsce package",
+    "check-types": "tsc --noEmit",
+    "vscode:prepublish": "npm run package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.7.0"
+  }
+}
